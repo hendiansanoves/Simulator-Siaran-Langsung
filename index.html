@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Simulator Siaran Langsung</title>
+<meta name="description" content="Simulator menjalankan siaran langsung di ruang kendali, Broadcasting dan Perfilman SMK Negeri 7 Surakarta.">
+<meta name="theme-color" content="#0c1316">
+<link rel="icon" href="img/ikon-192.png">
+<link rel="apple-touch-icon" href="img/ikon-192.png">
+<link rel="stylesheet" href="huruf/huruf.css">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Ruang kendali dalam 3D"></canvas>
+
+<section id="lMuat"><img src="img/logo-smkn7.png" alt="Logo SMK Negeri 7 Surakarta" width="96" height="94"><p><b>SMK Negeri 7 Surakarta</b><br>Broadcasting dan Perfilman</p><div class="palang"><i id="palang"></i></div><p id="kiat" role="status">Menyalakan ruang kendali…</p></section>
+
+<section id="lAwal" hidden>
+  <header><img src="img/logo-smkn7.png" alt="Logo SMK Negeri 7 Surakarta" width="54" height="53"><p><b>SMK Negeri 7 Surakarta</b><br>Broadcasting dan Perfilman</p></header>
+  <div class="papan"><h1>Simulator Siaran Langsung</h1><p>Selamat datang di ruang kendali. Beri aba-aba, pilih gambar, dan jaga siarannya sampai selesai.</p>
+  <form id="form"><label>Nama lengkap<input id="nama" maxlength="40" autocomplete="off" placeholder="contoh: Dimas Prasetyo" required></label><label>Kelas<input id="kelas" maxlength="20" autocomplete="off" placeholder="contoh: XI BP 1" required></label><button class="utama" id="mulai" disabled>Masuk ruang kendali</button></form></div>
+  <p class="kredit">Pengembang: <b>Noves Hendiansa, S.Sn.</b> <span id="info"></span></p>
+</section>
+
+<section id="lMisi" hidden>
+  <header><div><h2>Pilih misi</h2><p id="siswa"></p></div><nav><button id="bPosisi">Kenali posisi</button><button id="bCara">Cara bermain</button><button id="bLapor">Laporan <b id="total"></b></button><button id="bLayar">Layar penuh</button><button id="bKeluar">Halaman awal</button></nav></header>
+  <ol id="misi"></ol>
+</section>
+
+<section id="lKenal" hidden><div id="soal"><p id="sNo"></p><h2 id="sTanya"></h2><p id="sJawab" role="status"></p><div><button id="sLanjut" class="utama" hidden>Lanjut</button><button id="sMenu">Daftar misi</button></div></div><div id="cap" aria-hidden="true"></div></section>
+
+<main id="hud" hidden>
+  <section id="rd"><header><h2 id="tNama"></h2><p><b id="jam"></b><span id="kira"></span></p></header><ol id="butir"></ol><footer><button id="bLewati" hidden></button><button id="bJeda">Jeda</button><button id="bMenu">Menu</button></footer></section>
+  <div id="aba"><p id="pdT" role="status"></p><p id="ucT"></p></div>
+  <section id="meja" aria-label="Meja kendali"></section>
+</main>
+
+<section id="lPanel" class="panel" hidden><div class="kotak" id="kotak" role="dialog" aria-labelledby="pJudul"><header><h2 id="pJudul"></h2><button id="pTutup">Tutup</button></header><div id="pIsi"></div><footer id="pAksi"></footer></div></section>
+<p id="pesan" role="status" hidden></p>
+<section id="lPutar"><svg viewBox="0 0 120 80" width="120" aria-hidden="true"><rect x="8" y="16" width="30" height="54" rx="5" fill="none" stroke="currentColor" stroke-width="3" opacity=".4"/><rect x="58" y="34" width="54" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M42 20c14-8 30-6 40 6m0-10v10H72" fill="none" stroke="currentColor" stroke-width="3"/></svg><p>Putar HP ke posisi mendatar supaya monitor dan mejanya terlihat.</p></section>
+
+<script src="pustaka/three.min.js"></script>
+<script src="dasar.js"></script>
+<script src="barang.js"></script>
+<script src="tokoh.js"></script>
+<script src="siaran.js"></script>
+<script src="misi.js"></script>
+<script src="adegan.js"></script>
+<script src="suara.js"></script>
+<script src="main.js"></script>
+<script src="offline.js"></script>
+</body>
+</html>
